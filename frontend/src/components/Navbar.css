@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  /* Transform handled by nav-visible/nav-hidden */
+  z-index: 1000;
+  font-family: 'Lato', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  
+  /* Floating Oval Styles */
+  width: 90%;
+  max-width: 1280px;
+  border-radius: 100px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.nav-hidden {
+  transform: translate(-50%, -200%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ======= TOP (public) navbar ======= */
+@keyframes gradientBg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.navbar-top {
+  width: 80%;
+  display: flex;
+  align-items: center;
+  padding: 12px 30px;
+  min-height: 70px;
+  background: linear-gradient(-45deg, #00ff66, #8645ff, #1b264f, #1a1a1a);  /* Tune Color*/
+  background-size: 400% 400%;
+  animation: gradientBg 15s ease infinite;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Handle authenticated navbar style if not defined elsewhere */
+.navbar-app {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 30px;
+  min-height: 70px;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ======= LEFT SIDEBAR (authenticated) ======= */
+.navbar-left {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1c1c1c, #121212);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+/* Make the container a column so logo + links stack */
+.navbar-left .sidebar-container,
+.navbar-left .sidebar-container * {
+  box-sizing: border-box;
+}
+
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Logo at the very top */
+.sidebar-top {
+  padding: 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.sidebar-logo-img {
+  height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+
+/* Links stacked immediately under logo */
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+/* full-width 'button' style for nav items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  color: #cfcfcf;
+  text-decoration: none;
+  width: 100%;
+  background: transparent;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+.nav-item.active {
+  background: linear-gradient(90deg, #ff83e6, #8000ff);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(128,0,255,0.25);
+}
+.nav-text { margin-left: 6px; }
+
+/* Bottom area: credits + logout pinned at bottom */
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 14px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Credits */
+.credits-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.coin { width: 26px; height: 26px; }
+.credits-display { font-weight: 700; color: #fff; }
+
+/* Logout */
+.logout-button {
+  height: 42px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.logout-button:hover { background: rgba(255,255,255,0.12); }
+
+.navbar-container {
+  display: flex;
+  width: 100%;
+}
+
+.navbar-logo { margin-right: 20px; }
+.navbar-content {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-links { display: flex; align-items: center; }
+.navbar-top .navbar-links { flex-direction: row; gap: 20px; }
+
+.navbar-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Arial', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.dropdown { position: relative; }
+.dropdown .dropdown-trigger {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  border:none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.dropdown-content {
+  position:absolute;
+  top:100%;
+  left:0;
+  background:#fff;
+  border-radius:6px;
+  min-width:160px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  z-index:1001;
+}
+.dropdown-item { padding:8px 12px; }
+
+.navbar-actions { display:flex; align-items:center; }
+.navbar-right-actions {
+  margin-left: auto; /* pushes to far right */
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between signup & login */
+}
+
+.logout-button,
+.signup-button,
+.login-button {
+  color: #fff;
+  background: linear-gradient(90deg, #ff83e6, #8000ff);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 8px 14px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+/* small responsive tweak */
+@media (max-width: 900px) {
+  .navbar-left { width: 72px; }
+  .nav-text { display:none; }
+  .sidebar-links { gap: 6px; padding: 8px; }
+  .sidebar-top { padding: 12px; }
+}
+
+.dropdown-icon{
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+}
+
+.navbar-logo-img {
+  height: 30px;
+  width: auto;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Auth Navbar Internal Layout */
+.navbar-app-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.nav-section-left, 
+.nav-section-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-section-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-pill {
+  color: #b0b0b0;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.nav-pill.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.credits-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.credits-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.credits-text {
+  font-weight: 600;
+  color: #fff;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.coin-sm {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+
+.app-logo-img {
+  height: 32px;
+  width: auto;
+}
+
+.nav-text-logo {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #fff;
+  text-transform: none;
+}
+
+.logo-text {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  text-transform: none;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+}
+.logo-text:hover {
+  text-decoration: none;
+  color: #fff;
+  background-color: transparent;
+}
+
+.logout-pill {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.logout-pill:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #fff;
+}
